@@ -2,9 +2,11 @@ import { useI18n } from '../hooks/useI18n.jsx'
 
 const technical = [
   'JavaScript',
+  'TypeScript',
   'HTML5',
   'CSS3',
   'React.js',
+  'Vite',
   'Power BI',
   'SPSS',
   'Excel',
@@ -17,9 +19,11 @@ const technical = [
 
 const technicalEn = [
   'JavaScript',
+  'TypeScript',
   'HTML5',
   'CSS3',
   'React.js',
+  'Vite',
   'Power BI',
   'SPSS',
   'Excel',

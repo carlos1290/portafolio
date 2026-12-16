@@ -43,7 +43,7 @@
     "url": "git+https://github.com/carlos1290/portafolio.git"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "bugs": {
     "url": "https://github.com/carlos1290/portafolio/issues"

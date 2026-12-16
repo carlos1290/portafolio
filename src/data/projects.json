@@ -39,6 +39,96 @@
       "habilidades_tecnicas_en": ["JavaScript", "HTML5", "CSS3", "Web Audio API", "LocalStorage"]
     },
     {
+      "id": "react-router-tienda",
+      "titulo": "Tienda ficticia con React Router",
+      "rol": "Frontend Developer (diseño y desarrollo)",
+      "descripcion": "Catálogo SPA de una tienda ficticia: 8 productos en 4 categorías con búsqueda y filtros que viven en la URL, detalle por producto con migas de pan y doble página 404. Existe para mostrar navegación real con React Router, no para vender.",
+      "habilidades_tecnicas": ["React", "React Router", "JavaScript", "Vite", "CSS3", "Vitest"],
+      "captura_o_demo": "img/captura-tienda.jpg",
+      "enlaces": {
+        "demo": "https://carlos1290.github.io/react-router-tienda/",
+        "codigo": "https://github.com/carlos1290/react-router-tienda"
+      },
+      "arquitectura": "React 18 + React Router 6 (data router) sobre Vite: rutas anidadas bajo un Layout compartido, filtros en query params con useSearchParams y búsqueda insensible a diacríticos, precios con Intl.NumberFormat es-UY y tests de navegación con MemoryRouter + Testing Library. En GitHub Pages usa basename desde BASE_URL de Vite y fallback SPA (index.html como 404.html) para los deep links.",
+      "metricas": [
+        {
+          "valor": "8",
+          "label": "productos en 4 categorías"
+        },
+        {
+          "valor": "5",
+          "label": "rutas: inicio, catálogo, detalle, nosotros y 404"
+        }
+      ],
+      "titulo_en": "Fictional store with React Router",
+      "rol_en": "Frontend developer (design and build)",
+      "descripcion_en": "SPA catalog for a fictional store: 8 products in 4 categories with search and filters living in the URL, product detail with breadcrumbs and a double 404 page. It exists to show real React Router navigation, not to sell.",
+      "arquitectura_en": "React 18 + React Router 6 (data router) on Vite: nested routes under a shared Layout, filters in query params with useSearchParams and diacritic-insensitive search, prices via Intl.NumberFormat es-UY, and navigation tests with MemoryRouter + Testing Library. On GitHub Pages it uses Vite's BASE_URL as the router basename and an SPA fallback (index.html copied to 404.html) for deep links.",
+      "metricas_en": [
+        {
+          "valor": "8",
+          "label": "products in 4 categories"
+        },
+        {
+          "valor": "5",
+          "label": "routes: home, catalog, detail, about and 404"
+        }
+      ],
+      "habilidades_tecnicas_en": ["React", "React Router", "JavaScript", "Vite", "CSS3", "Vitest"]
+    },
+    {
+      "id": "universal-direcciones",
+      "titulo": "Mapa de iglesias — réplica técnica con mejoras",
+      "rol": "Frontend Developer (diseño y desarrollo)",
+      "descripcion": "Réplica técnica con fines educativos del directorio público de iglesias de la Iglesia Universal en Uruguay (55 direcciones); no es el sitio oficial. Sobre la réplica suma búsqueda por cercanía, geolocalización, rutas sobre el mapa y un pipeline en Python que geocodifica y verifica los datos.",
+      "habilidades_tecnicas": [
+        "JavaScript",
+        "Leaflet",
+        "OpenStreetMap",
+        "Geolocation API",
+        "OSRM",
+        "Python"
+      ],
+      "captura_o_demo": "img/captura-universal.jpg",
+      "enlaces": {
+        "demo": "https://carlos1290.github.io/universal-direcciones/",
+        "codigo": "https://github.com/carlos1290/universal-direcciones"
+      },
+      "arquitectura": "HTML, CSS y JS estáticos sin build: Leaflet + MarkerCluster locales, geocodificación Photon/Nominatim, rutas OSRM y JSON-LD Church. Los datos nacen de scripts Python que geocodifican con caché (respetando el límite de Nominatim), verifican coordenadas y generan el JSON-LD; 34 ubicaciones exactas y 21 aproximadas, señaladas como tales.",
+      "metricas": [
+        {
+          "valor": "55",
+          "label": "iglesias geocodificadas en todo el país"
+        },
+        {
+          "valor": "34 + 21",
+          "label": "exactas y aproximadas, distinguidas en el mapa"
+        }
+      ],
+      "titulo_en": "Church map — technical replica with improvements",
+      "rol_en": "Frontend developer (design and build)",
+      "descripcion_en": "Technical replica for educational purposes of the public church directory of Iglesia Universal in Uruguay (55 addresses); it is not the official site. On top of the replica it adds nearest-church search, geolocation, on-map routing and a Python pipeline that geocodes and verifies the data.",
+      "arquitectura_en": "Static HTML, CSS and JS with no build step: local Leaflet + MarkerCluster, Photon/Nominatim geocoding, OSRM routing and Church JSON-LD. The data comes from Python scripts that geocode with caching (respecting Nominatim's rate limit), verify coordinates and generate the JSON-LD; 34 exact locations and 21 approximate ones, flagged as such.",
+      "metricas_en": [
+        {
+          "valor": "55",
+          "label": "geocoded churches nationwide"
+        },
+        {
+          "valor": "34 + 21",
+          "label": "exact and approximate, distinguished on the map"
+        }
+      ],
+      "habilidades_tecnicas_en": [
+        "JavaScript",
+        "Leaflet",
+        "OpenStreetMap",
+        "Geolocation API",
+        "OSRM",
+        "Python"
+      ]
+    },
+    {
       "id": "portafolio-iceberg",
       "titulo": "Portafolio iceberg inmersivo",
       "rol": "Frontend Developer (diseño y desarrollo)",
@@ -175,44 +265,6 @@
         "Bug reporting",
         "Google Sheets"
       ]
-    },
-    {
-      "id": "apps-web-senpai",
-      "titulo": "Apps web — formación aplicada",
-      "rol": "Estudiante desarrollador",
-      "descripcion": "Proyectos prácticos del ecosistema web (React, HTML5, CSS3, JavaScript) desde la formación en Senpai Academy, incluyendo componentes interactivos y consumo de APIs.",
-      "habilidades_tecnicas": ["React", "JavaScript", "HTML5", "CSS3"],
-      "captura_o_demo": "img/mock-webapp.svg",
-      "enlaces": {
-        "demo": null,
-        "codigo": null
-      },
-      "arquitectura": "Componentización con React, estado local con hooks y estilos modulares.",
-      "metricas": [
-        {
-          "valor": "4",
-          "label": "proyectos entregados"
-        },
-        {
-          "valor": "React + JS",
-          "label": "stack principal"
-        }
-      ],
-      "titulo_en": "Web apps — applied training",
-      "rol_en": "Student developer",
-      "descripcion_en": "Hands-on projects from the web ecosystem (React, HTML5, CSS3, JavaScript) during Senpai Academy training, including interactive components and API consumption.",
-      "arquitectura_en": "Componentization with React, local state with hooks and modular styles.",
-      "metricas_en": [
-        {
-          "valor": "4",
-          "label": "delivered projects"
-        },
-        {
-          "valor": "React + JS",
-          "label": "main stack"
-        }
-      ],
-      "habilidades_tecnicas_en": ["React", "JavaScript", "HTML5", "CSS3"]
     }
   ]
 }
