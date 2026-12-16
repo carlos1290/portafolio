@@ -36,7 +36,7 @@ jobs:
         run: |
           npm install -g @lhci/cli@0.14.x
           lhci autorun
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
