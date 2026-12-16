@@ -134,13 +134,14 @@ scroll ──▶ rAF ──▶ documentElement.style.setProperty('--p', 0..1)
 
 ### Fichas actuales
 
-| #   | Proyecto                                          | Demo / código                                                                                        |
-| --- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 1   | Tableros de control BI                            | —                                                                                                    |
-| 2   | Control de calidad georreferenciado               | —                                                                                                    |
-| 3   | Portafolio iceberg inmersivo (este sitio)         | [código](https://github.com/carlos1290/portafolio)                                                   |
-| 4   | **Reloj.js** — alarmas, cronómetro y temporizador | ✅ [demo](https://carlos1290.github.io/RELOJ_JS/) · [código](https://github.com/carlos1290/RELOJ_JS) |
-| 5   | Apps web — formación aplicada (Senpai)            | —                                                                                                    |
+| #   | Proyecto                                                                       | Demo / código                                                                                                                  |
+| --- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | **Reloj.js** — alarmas, cronómetro y temporizador                              | ✅ [demo](https://carlos1290.github.io/RELOJ_JS/) · [código](https://github.com/carlos1290/RELOJ_JS)                           |
+| 2   | **Tienda ficticia con React Router**                                           | ✅ [demo](https://carlos1290.github.io/react-router-tienda/) · [código](https://github.com/carlos1290/react-router-tienda)     |
+| 3   | **Mapa de iglesias** — réplica técnica con mejoras (Leaflet/OSM, OSRM, Python) | ✅ [demo](https://carlos1290.github.io/universal-direcciones/) · [código](https://github.com/carlos1290/universal-direcciones) |
+| 4   | Portafolio iceberg inmersivo (este sitio)                                      | [código](https://github.com/carlos1290/portafolio)                                                                             |
+| 5   | Tableros de control BI                                                         | —                                                                                                                              |
+| 6   | Control de calidad georreferenciado                                            | —                                                                                                                              |
 
 Añadir un proyecto es solo agregar un objeto a `projects.json` (con sus
 campos `_en` para la traducción): la tarjeta, el modal, los dots y el
