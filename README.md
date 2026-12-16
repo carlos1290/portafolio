@@ -223,14 +223,14 @@ npm run build      # genera dist/ (no se versiona: lo produce la CI)
 npm run preview    # sirve el build en http://localhost:4173/portafolio/
 ```
 
-Requiere Node ≥ 20 (ver `engines`).
+Requiere Node ≥ 24 (ver `engines` y `.nvmrc`).
 
 ## Despliegue continuo con GitHub Pages
 
 `.github/workflows/deploy.yml` se ejecuta en **cada push a `main`** (y
 manualmente con `workflow_dispatch`):
 
-1. `npm ci` + `npm run build` (Node 20, caché de npm)
+1. `npm ci` + `npm run build` (Node 24, caché de npm)
 2. **Lighthouse CI** — gate de calidad sobre el build servido en preview
 3. `actions/configure-pages@v5` con `enablement: true` (crea el sitio si no existe)
 4. `actions/upload-pages-artifact@v3` publica `dist/`
