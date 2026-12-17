@@ -9,7 +9,9 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'npm run preview -- --port 4173 --strictPort',
+    // El preview sirve dist/: hay que compilar antes, porque en CI (y en
+    // un clon limpio) dist/ no existe hasta que corre el build.
+    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
     url: 'http://localhost:4173/portafolio/',
     reuseExistingServer: true,
   },
