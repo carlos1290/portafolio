@@ -11,7 +11,7 @@ animado que revela distintas capas de mi perfil profesional.
 ![Stack](https://img.shields.io/badge/React_18-%2B_Vite_5-f5a524)
 ![Tests](https://img.shields.io/badge/tests-Vitest_·_Playwright-35e0d2)
 ![Deploy](https://img.shields.io/badge/deploy-GitHub_Pages-CI_Lighthouse-success)
-![A11y](https://img.shields.io/badge/a11y-Lighthouse_92-7c8db0)
+![A11y](https://img.shields.io/badge/a11y-Lighthouse_96-7c8db0)
 
 ---
 
@@ -185,7 +185,8 @@ autoplay se generan solos.
 - En progreso hacia WCAG 2.2 AA: foco visible, focus trap en modal con
   restauración de foco, piso de fuente 0.75rem (zoom 200 %), HTML semántico,
   labels reales, `aria-live` en el toast, iconos SVG `aria-hidden` junto a texto
-  visible. Lighthouse Accessibility actual: 92; objetivo: ≥95.
+  visible. Lighthouse Accessibility: 96 en corrida local del 16/12/2026
+  (Performance 96, Best Practices 100, SEO 100); el gate de CI exige ≥95.
 - `prefers-reduced-motion` desactiva olas, rayos, burbujas, autoplay y
   animaciones del modal.
 
