@@ -8,7 +8,7 @@ animado que revela distintas capas de mi perfil profesional.
 
 ![Vista previa del portafolio](public/og-image.png)
 
-![Stack](https://img.shields.io/badge/React_18-%2B_Vite_5-f5a524)
+![Stack](https://img.shields.io/badge/React_19-%2B_Vite_5-f5a524)
 ![Tests](https://img.shields.io/badge/tests-Vitest_·_Playwright-35e0d2)
 ![Deploy](https://img.shields.io/badge/deploy-GitHub_Pages-CI_Lighthouse-success)
 ![A11y](https://img.shields.io/badge/a11y-Lighthouse_96-7c8db0)
@@ -39,7 +39,7 @@ animado que revela distintas capas de mi perfil profesional.
 
 | Capa               | Tecnología                                                             |
 | ------------------ | ---------------------------------------------------------------------- |
-| Framework          | React 18                                                               |
+| Framework          | React 19                                                               |
 | Build / dev server | Vite 5                                                                 |
 | Estilos            | CSS3 puro (custom properties, sin frameworks)                          |
 | Fuentes            | Self-hosted woff2 (Unbounded, Sora, IBM Plex Mono — subconjunto latin) |
@@ -82,17 +82,20 @@ scroll ──▶ rAF ──▶ documentElement.style.setProperty('--p', 0..1)
 
 ```
 ├── .github/workflows/deploy.yml         # CI/CD → GitHub Pages + gate LHCI
+├── .github/workflows/ci.yml             # lint, tests y build en cada PR
 ├── .husky/pre-commit                    # lint-staged antes de cada commit
-├── .lighthouserc.json                   # umbrales perf ≥90 · a11y ≥95 · BP/SEO ≥95
+├── .lighthouserc.json                   # umbrales perf ≥90 · a11y ≥95 · BP/SEO ≥95 · 3 corridas
 ├── eslint.config.js / .prettierrc       # calidad de código
+├── vitest.config.js / playwright.config.js
 ├── index.html                           # SEO/OG/Twitter/canonical/CSP/JSON-LD + prerender
 ├── vite.config.js                       # base: '/portafolio/'
+├── scripts/smoke-assets.mjs              # verifica los assets críticos del build
 ├── public/
 │   ├── cv-carlos-gonzalez.pdf / cv-carlos-gonzalez-en.pdf # CV descargable (ES/EN)
 │   ├── favicon.svg / favicon-32.png / apple-touch-icon.png
 │   ├── og-image.svg / og-image.png      # imagen social 1200×630
 │   ├── robots.txt / sitemap.xml / 404.html
-│   └── img/mock-*.svg                   # capturas de la pasarela
+│   └── img/                             # mockups SVG y capturas reales de la pasarela
 ├── src/
 │   ├── main.jsx / App.jsx               # clase .js + I18nProvider + hooks de scroll
 │   ├── index.css                        # tema completo
@@ -113,11 +116,11 @@ scroll ──▶ rAF ──▶ documentElement.style.setProperty('--p', 0..1)
 | Zona               | Profundidad | Sección  | Contenido                                                |
 | ------------------ | ----------- | -------- | -------------------------------------------------------- |
 | Superficie         | 0 m         | Hero     | Presentación + descarga de CV (elige ES/EN al descargar) |
-| Zona iluminada     | −040 m      | Bitácora | Sobre mí + educación (UDELAR, ÁNMA TEC)                  |
-| Zona crepuscular   | −180 m      | Arsenal  | Competencias + formaciones                               |
-| Zona de penumbra   | −280 m      | Pasarela | Carrusel de proyectos                                    |
-| Zona de medianoche | −450 m      | Misión   | Equipos Consultores (BI, QA, geo)                        |
-| El abismo          | −900 m      | Contacto | Contacto + referencia profesional                        |
+| Zona iluminada     | −130 m      | Bitácora | Sobre mí + educación (UDELAR, bachillerato TIC)          |
+| Zona crepuscular   | −300 m      | Arsenal  | Competencias + formaciones                               |
+| Zona de penumbra   | −500 m      | Pasarela | Carrusel de proyectos                                    |
+| Zona de medianoche | −670 m      | Misión   | Equipos Consultores (BI, QA, geo)                        |
+| El abismo          | −840 m      | Contacto | Contacto + referencia profesional                        |
 
 ## La pasarela de proyectos
 
@@ -207,6 +210,7 @@ npm run lint          # ESLint con react, react-hooks y jsx-a11y
 npm run format        # Prettier
 npm test              # Vitest: 8 unitarios (zonas, HUD, scroll)
 npm run test:e2e      # Playwright: 6 flujos de la ruta crítica
+npm run verify        # todo junto: lint + unitarios + build + e2e
 ```
 
 - **Pre-commit**: Husky + lint-staged (eslint --fix + prettier sobre lo
@@ -232,11 +236,15 @@ Requiere Node ≥ 24 (ver `engines` y `.nvmrc`).
 `.github/workflows/deploy.yml` se ejecuta en **cada push a `main`** (y
 manualmente con `workflow_dispatch`):
 
-1. `npm ci` + `npm run build` (Node 24, caché de npm)
-2. **Lighthouse CI** — gate de calidad sobre el build servido en preview
-3. `actions/configure-pages@v5` con `enablement: true` (crea el sitio si no existe)
-4. `actions/upload-pages-artifact@v3` publica `dist/`
-5. `actions/deploy-pages@v4` despliega
+1. `npm ci`, `npm run lint`, tests unitarios y e2e, y `npm run build`
+   (Node 24, caché de npm)
+2. Smoke de assets: `node scripts/smoke-assets.mjs`
+3. **Lighthouse CI** (3 corridas) — gate sobre el build servido en preview
+4. `actions/upload-pages-artifact@v5` publica `dist/`
+5. `actions/configure-pages@v6` con `enablement: true` (crea el sitio si no
+   existe) y `actions/deploy-pages@v5` despliegan
+
+En cada PR corre `ci.yml` con lo mismo que el deploy, sin Lighthouse.
 
 Flujo de ramas: se trabaja en ramas `fix/*` o `feat/*` y se fusiona a
 **`main`**; el deploy ocurre en cada push a `main`.
