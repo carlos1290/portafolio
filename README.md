@@ -172,7 +172,7 @@ autoplay se generan solos.
 - JSON-LD `schema.org/Person` (educación, skills, `sameAs` LinkedIn).
 - `robots.txt`, `sitemap.xml` y `404.html` personalizada.
 - Pendiente manual: dar de alta la URL en Google Search Console y enviar el
-  sitemap.
+  sitemap (issue [#16](https://github.com/carlos1290/portafolio/issues/16)).
 
 ## Seguridad (CSP) y privacidad
 
@@ -263,6 +263,10 @@ Flujo de ramas: se trabaja en ramas `fix/*` o `feat/*` y se fusiona a
 | Mis datos de contacto      | Constantes al inicio de `src/components/Contact.jsx` |
 | CVs descargables           | `public/cv-carlos-gonzalez*.pdf` (ES/EN)             |
 | Umbrales de Lighthouse     | `.lighthouserc.json`                                 |
+
+## Licencia
+
+MIT — ver [`LICENSE`](LICENSE).
 
 ---
 
