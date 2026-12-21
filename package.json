@@ -34,7 +34,7 @@
     "jsdom": "^31.2.0",
     "lint-staged": "^17.7.0",
     "prettier": "^3.9.10",
-    "vite": "^5.4.11",
+    "vite": "^8.4.4",
     "vitest": "^2.1.9"
   },
   "license": "MIT",
